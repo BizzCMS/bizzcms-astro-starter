@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro'
+import PostCard from '../components/PostCard.astro'
+import { getPublished } from '../lib/bizzcms'
+
+const posts = (await getPublished('posts')).slice(0, 6)
+---
+<Base description="Latest posts">
+  <section class="intro">
+    <h1>Latest posts</h1>
+    <p>Everything on this site is written in BizzCMS and built into fast static pages.</p>
+  </section>
+  {posts.length ? (
+    <div class="grid">{posts.map(post => <PostCard post={post} />)}</div>
+  ) : (
+    <p class="empty">No posts yet. Publish one in BizzCMS and the site rebuilds.</p>
+  )}
+  {posts.length > 0 && <p class="more"><a href="/blog/">All posts →</a></p>}
+</Base>

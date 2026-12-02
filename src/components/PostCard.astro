@@ -1,0 +1,19 @@
+---
+import type { Item } from '../lib/bizzcms'
+import { formatDate } from '../lib/bizzcms'
+
+interface Props { post: Item }
+const { post } = Astro.props
+---
+<article class="card">
+  {post.featuredImage && (
+    <a href={`/blog/${post.slug}/`} class="card-image" tabindex="-1" aria-hidden="true">
+      <img src={post.featuredImage} alt="" loading="lazy" decoding="async" width="1200" height="630" />
+    </a>
+  )}
+  <div class="card-body">
+    <p class="meta"><time datetime={post.createdAt.toISOString()}>{formatDate(post.createdAt)}</time>{post.section && <span> · {post.section.charAt(0).toUpperCase() + post.section.slice(1)}</span>}</p>
+    <h2><a href={`/blog/${post.slug}/`}>{post.title}</a></h2>
+    {post.excerpt && <p>{post.excerpt}</p>}
+  </div>
+</article>

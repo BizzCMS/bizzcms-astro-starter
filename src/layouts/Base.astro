@@ -1,0 +1,49 @@
+---
+import '../styles/global.css'
+import { getPublished, siteName as getSiteName } from '../lib/bizzcms'
+
+interface Props {
+  title?: string
+  description?: string
+  image?: string | null
+}
+
+const siteName = getSiteName()
+const { title, description = '', image = null } = Astro.props
+const fullTitle = title ? `${title} | ${siteName}` : siteName
+const canonical = new URL(Astro.url.pathname, Astro.site)
+const pages = (await getPublished('pages')).sort((a, b) => a.title.localeCompare(b.title))
+const year = new Date().getFullYear()
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title || siteName} />
+    {description && <meta property="og:description" content={description} />}
+    {image && <meta property="og:image" content={image} />}
+    <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a href="/" class="brand">{siteName}</a>
+        <nav aria-label="Main">
+          <a href="/blog/">Blog</a>
+          {pages.map(p => <a href={`/${p.slug}/`}>{p.title}</a>)}
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">© {year} {siteName}</div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro'
+import { getPublished, formatDate, type Item } from '../../lib/bizzcms'
+
+export async function getStaticPaths() {
+  return (await getPublished('posts')).map(post => ({ params: { slug: post.slug }, props: { post } }))
+}
+
+interface Props { post: Item }
+const { post } = Astro.props
+---
+<Base title={post.seoTitle || post.title} description={post.seoDescription || post.excerpt} image={post.featuredImage}>
+  <article class="article">
+    <header>
+      <p class="meta">
+        <time datetime={post.createdAt.toISOString()}>{formatDate(post.createdAt)}</time>
+        {post.author && <span> · {post.author}</span>}
+      </p>
+      <h1>{post.title}</h1>
+    </header>
+    {post.featuredImage && <img class="hero" src={post.featuredImage} alt={post.featuredImageAlt} width="1200" height="630" />}
+    <div class="prose" set:html={post.content} />
+    <p class="more"><a href="/blog/">← All posts</a></p>
+  </article>
+</Base>

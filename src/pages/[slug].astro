@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro'
+import { getPublished, type Item } from '../lib/bizzcms'
+
+// Pages from BizzCMS at /<slug>/. "blog" is taken by the blog list.
+export async function getStaticPaths() {
+  return (await getPublished('pages')).filter(p => p.slug !== 'blog').map(page => ({ params: { slug: page.slug }, props: { page } }))
+}
+
+interface Props { page: Item }
+const { page } = Astro.props
+---
+<Base title={page.seoTitle || page.title} description={page.seoDescription || page.excerpt} image={page.featuredImage}>
+  <article class="article">
+    <h1>{page.title}</h1>
+    {page.featuredImage && <img class="hero" src={page.featuredImage} alt={page.featuredImageAlt} width="1200" height="630" />}
+    <div class="prose" set:html={page.content} />
+  </article>
+</Base>

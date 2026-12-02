@@ -1,0 +1,7 @@
+# Netlify: build settings. Add BIZZCMS_URL and BIZZCMS_API_KEY under Site configuration › Environment variables.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"

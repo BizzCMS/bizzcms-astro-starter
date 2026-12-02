@@ -1,0 +1,26 @@
+---
+import type { GetStaticPaths, Page } from 'astro'
+import Base from '../../layouts/Base.astro'
+import PostCard from '../../components/PostCard.astro'
+import { getPublished, type Item } from '../../lib/bizzcms'
+
+export const getStaticPaths = (async ({ paginate }) => paginate(await getPublished('posts'), { pageSize: 12 })) satisfies GetStaticPaths
+
+interface Props { page: Page<Item> }
+const { page } = Astro.props
+---
+<Base title={page.currentPage > 1 ? `Blog, page ${page.currentPage}` : 'Blog'} description="All posts">
+  <section class="intro"><h1>Blog</h1></section>
+  {page.data.length ? (
+    <div class="grid">{page.data.map(post => <PostCard post={post} />)}</div>
+  ) : (
+    <p class="empty">No posts yet.</p>
+  )}
+  {(page.url.prev || page.url.next) && (
+    <nav class="pager" aria-label="Pages">
+      {page.url.prev ? <a href={page.url.prev}>← Newer</a> : <span />}
+      <span>Page {page.currentPage} of {page.lastPage}</span>
+      {page.url.next ? <a href={page.url.next}>Older →</a> : <span />}
+    </nav>
+  )}
+</Base>

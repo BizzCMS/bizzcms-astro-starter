@@ -1,0 +1,20 @@
+{
+  "name": "bizzcms-astro-starter",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A fast static website that reads its pages and posts from BizzCMS. Deploys to Netlify, Vercel or Cloudflare Pages.",
+  "homepage": "https://bizzcms.com",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "7.4.12"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  }
+}

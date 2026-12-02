@@ -1,0 +1,81 @@
+# BizzCMS Astro starter
+
+A fast static website that reads its pages and posts from [BizzCMS](https://bizzcms.com). Editors write in BizzCMS; the site is built into plain HTML and served by Netlify, Vercel, Cloudflare Pages or any static host. When an editor publishes, a BizzCMS webhook starts a new build.
+
+What you get:
+- Home page with the latest posts, a paginated blog (`/blog/`), one page per post (`/blog/<slug>/`) and one per BizzCMS page (`/<slug>/`).
+- Featured images, images inside posts and links to files from the BizzCMS Media library.
+- SEO title and description from the BizzCMS SEO panel, canonical links, social share tags.
+- Light and dark mode, readable on phones, no JavaScript sent to visitors.
+- Only published content: drafts never reach the site.
+
+## Requirements
+
+- A BizzCMS site ([how to run one](https://github.com/BizzCMS/bizzcms)).
+- Node.js 22.23 or newer (24 recommended).
+
+## 1. Create an API key in BizzCMS
+
+BizzCMS keeps its API closed; the starter reads it with a key.
+
+1. In BizzCMS: **Admin › Plugins › API Keys › Create API key**. Name it, for example, "Website build".
+2. Copy the key (it starts with `sk_`). It is shown only once.
+
+The key is used only while the site is built, on your computer or on your host. It is never sent to visitors.
+
+## 2. Run it on your computer
+
+```bash
+git clone https://github.com/BizzCMS/bizzcms-astro-starter.git my-site
+cd my-site
+npm install
+cp .env.example .env
+```
+
+Fill in `.env`:
+
+| Variable | What |
+|---|---|
+| `BIZZCMS_URL` | Your BizzCMS address, for example `https://cms.example.com` (no slash at the end) |
+| `BIZZCMS_API_KEY` | The key from step 1 |
+| `SITE_URL` | Optional: this website's address, for canonical links |
+| `SITE_NAME` | Optional: the name in the header and page titles |
+
+Then:
+
+```bash
+npm run dev      # http://localhost:4321, reads BizzCMS on every page load
+npm run build    # the finished site in dist/
+npm run preview  # look at the finished site
+```
+
+If the build stops with "BizzCMS is not connected" or "BizzCMS refused the API key", check the two variables above.
+
+## 3. Put it online
+
+The site is plain files in `dist/`, so any static host works. On each of these, add the variables from the table as **environment variables** first.
+
+- **Netlify**: Add new site › Import an existing project. Build settings come from `netlify.toml` (`npm run build`, folder `dist`).
+- **Vercel**: Add New › Project › Import. Vercel recognises Astro; keep the suggested settings.
+- **Cloudflare Pages**: Workers & Pages › Create › Pages › Connect to Git. Framework preset **Astro**, build command `npm run build`, output folder `dist`.
+
+## 4. Rebuild on every publish
+
+1. On your host, create a build hook:
+   - Netlify: Site configuration › Build & deploy › Build hooks › Add build hook
+   - Vercel: Project › Settings › Git › Deploy Hooks
+   - Cloudflare Pages: Settings › Builds › Deploy hooks
+2. In BizzCMS: **Admin › Plugins › Webhooks**, install it, paste the build hook URL, **Save settings**, then **Send a test call**. A new build should start on your host.
+
+From then on every save, publish or delete in BizzCMS rebuilds the site, usually within a minute. Details: [BizzCMS webhooks](https://github.com/BizzCMS/bizzcms/blob/main/docs/webhooks.md).
+
+## Make it yours
+
+- Look: `src/styles/global.css` (colours at the top), header and footer in `src/layouts/Base.astro`.
+- Pages: `src/pages/`. The home page is `index.astro`, the blog `blog/`, BizzCMS pages `[slug].astro`.
+- Content: `src/lib/bizzcms.ts`. `getPublished('posts')` returns every published item of a collection, newest first; use your own collection names the same way. Every field from the BizzCMS editor is in `item.data`.
+- Images are loaded from your BizzCMS address. Lists load them lazily; each has a fixed width and height so the page doesn't jump.
+
+## Licence
+
+MIT, see [LICENSE](LICENSE).
