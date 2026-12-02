@@ -5,3 +5,12 @@
 
 [build.environment]
   NODE_VERSION = "24"
+
+# Used by the "Deploy to Netlify" button: it asks for these values and creates a build hook named BizzCMS.
+[template]
+  incoming-hooks = ["BizzCMS"]
+
+[template.environment]
+  BIZZCMS_URL = "Your BizzCMS address, for example https://cms.example.com (no slash at the end)"
+  BIZZCMS_API_KEY = "API key from BizzCMS: Admin › Plugins › API Keys (starts with sk_)"
+  SITE_NAME = "Site name for the header and page titles"

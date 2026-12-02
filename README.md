@@ -2,6 +2,11 @@
 
 A fast static website that reads its pages and posts from [BizzCMS](https://bizzcms.com). Editors write in BizzCMS; the site is built into plain HTML and served by Netlify, Vercel, Cloudflare Pages or any static host. When an editor publishes, a BizzCMS webhook starts a new build.
 
+[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/BizzCMS/bizzcms-astro-starter)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FBizzCMS%2Fbizzcms-astro-starter&project-name=bizzcms-site&repository-name=bizzcms-site&env=BIZZCMS_URL,BIZZCMS_API_KEY&envDescription=Your%20BizzCMS%20address%20and%20an%20API%20key%20from%20Admin%20%E2%80%BA%20Plugins%20%E2%80%BA%20API%20Keys.&envLink=https%3A%2F%2Fgithub.com%2FBizzCMS%2Fbizzcms-astro-starter%23readme)
+
+Before you click a button, create an API key in BizzCMS (step 1 below); the host asks for it.
+
 What you get:
 - Home page with the latest posts, a paginated blog (`/blog/`), one page per post (`/blog/<slug>/`) and one per BizzCMS page (`/<slug>/`).
 - Featured images, images inside posts and links to files from the BizzCMS Media library.
@@ -53,7 +58,13 @@ If the build stops with "BizzCMS is not connected" or "BizzCMS refused the API k
 
 ## 3. Put it online
 
-The site is plain files in `dist/`, so any static host works. On each of these, add the variables from the table as **environment variables** first.
+The site is plain files in `dist/`, so any static host works.
+
+**With a button** (copies this starter into your own GitHub account and deploys it):
+- **Deploy to Netlify** asks for `BIZZCMS_URL`, `BIZZCMS_API_KEY` and `SITE_NAME`, and creates a build hook named **BizzCMS** (Site configuration › Build & deploy › Build hooks) for step 4.
+- **Deploy with Vercel** asks for `BIZZCMS_URL` and `BIZZCMS_API_KEY`. Add `SITE_NAME` later under Project › Settings › Environment Variables if you want it.
+
+**By hand**: add the variables from the table as **environment variables** first, then:
 
 - **Netlify**: Add new site › Import an existing project. Build settings come from `netlify.toml` (`npm run build`, folder `dist`).
 - **Vercel**: Add New › Project › Import. Vercel recognises Astro; keep the suggested settings.
@@ -62,7 +73,7 @@ The site is plain files in `dist/`, so any static host works. On each of these, 
 ## 4. Rebuild on every publish
 
 1. On your host, create a build hook:
-   - Netlify: Site configuration › Build & deploy › Build hooks › Add build hook
+   - Netlify: Site configuration › Build & deploy › Build hooks › Add build hook (the Netlify button already made one named BizzCMS)
    - Vercel: Project › Settings › Git › Deploy Hooks
    - Cloudflare Pages: Settings › Builds › Deploy hooks
 2. In BizzCMS: **Admin › Plugins › Webhooks**, install it, paste the build hook URL, **Save settings**, then **Send a test call**. A new build should start on your host.
