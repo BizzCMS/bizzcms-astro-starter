@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro'
 import PostCard from '../components/PostCard.astro'
 import { getPublished } from '../lib/bizzcms'
+import { link } from '../lib/link'
 
 const posts = (await getPublished('posts')).slice(0, 6)
 ---
@@ -15,5 +16,5 @@ const posts = (await getPublished('posts')).slice(0, 6)
   ) : (
     <p class="empty">No posts yet. Publish one in BizzCMS and the site rebuilds.</p>
   )}
-  {posts.length > 0 && <p class="more"><a href="/blog/">All posts →</a></p>}
+  {posts.length > 0 && <p class="more"><a href={link('/blog/')}>All posts →</a></p>}
 </Base>

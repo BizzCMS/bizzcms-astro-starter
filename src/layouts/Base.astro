@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css'
 import { getPublished, siteName as getSiteName } from '../lib/bizzcms'
+import { link } from '../lib/link'
 
 interface Props {
   title?: string
@@ -27,15 +28,15 @@ const year = new Date().getFullYear()
     {description && <meta property="og:description" content={description} />}
     {image && <meta property="og:image" content={image} />}
     <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={link('/favicon.svg')} type="image/svg+xml" />
   </head>
   <body>
     <header class="site-header">
       <div class="wrap header-inner">
-        <a href="/" class="brand">{siteName}</a>
+        <a href={link('/')} class="brand">{siteName}</a>
         <nav aria-label="Main">
-          <a href="/blog/">Blog</a>
-          {pages.map(p => <a href={`/${p.slug}/`}>{p.title}</a>)}
+          <a href={link('/blog/')}>Blog</a>
+          {pages.map(p => <a href={link(`/${p.slug}/`)}>{p.title}</a>)}
         </nav>
       </div>
     </header>

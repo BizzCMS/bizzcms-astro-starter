@@ -69,6 +69,10 @@ The site is plain files in `dist/`, so any static host works.
 - **Netlify**: Add new site › Import an existing project. Build settings come from `netlify.toml` (`npm run build`, folder `dist`).
 - **Vercel**: Add New › Project › Import. Vercel recognises Astro; keep the suggested settings.
 - **Cloudflare Pages**: Workers & Pages › Create › Pages › Connect to Git. Framework preset **Astro**, build command `npm run build`, output folder `dist`.
+- **GitHub Pages**: the workflow `.github/workflows/github-pages.yml` builds and publishes the site. In your copy of the repository:
+  1. Settings › Pages › Source: **GitHub Actions**.
+  2. Settings › Secrets and variables › Actions: secret `BIZZCMS_API_KEY`; on the Variables tab `BIZZCMS_URL` and, if you want, `SITE_NAME`.
+  3. Actions › GitHub Pages › **Run workflow**. The site appears at `https://<user>.github.io/<repo>/`; every link already works in that sub-folder.
 
 ## 4. Rebuild on every publish
 
@@ -76,6 +80,7 @@ The site is plain files in `dist/`, so any static host works.
    - Netlify: Site configuration › Build & deploy › Build hooks › Add build hook (the Netlify button already made one named BizzCMS)
    - Vercel: Project › Settings › Git › Deploy Hooks
    - Cloudflare Pages: Settings › Builds › Deploy hooks
+   - GitHub Pages: no build hook; use `https://api.github.com/repos/<user>/<repo>/dispatches` as the URL and fill in **GitHub token** in the plugin (a fine-grained token for this repository only, with Contents: Read and write; GitHub › Settings › Developer settings › Fine-grained tokens).
 2. In BizzCMS: **Admin › Plugins › Webhooks**, install it, paste the build hook URL, **Save settings**, then **Send a test call**. A new build should start on your host.
 
 From then on every save, publish or delete in BizzCMS rebuilds the site, usually within a minute. Details: [BizzCMS webhooks](https://github.com/BizzCMS/bizzcms/blob/main/docs/webhooks.md).

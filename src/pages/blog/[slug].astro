@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro'
 import { getPublished, formatDate, type Item } from '../../lib/bizzcms'
+import { link } from '../../lib/link'
 
 export async function getStaticPaths() {
   return (await getPublished('posts')).map(post => ({ params: { slug: post.slug }, props: { post } }))
@@ -20,6 +21,6 @@ const { post } = Astro.props
     </header>
     {post.featuredImage && <img class="hero" src={post.featuredImage} alt={post.featuredImageAlt} width="1200" height="630" />}
     <div class="prose" set:html={post.content} />
-    <p class="more"><a href="/blog/">← All posts</a></p>
+    <p class="more"><a href={link('/blog/')}>← All posts</a></p>
   </article>
 </Base>
